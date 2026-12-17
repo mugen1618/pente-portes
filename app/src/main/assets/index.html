@@ -104,8 +104,8 @@ $('mute').onclick=()=>{quiet=!quiet;sound();if(out)out.gain.value=quiet?0:1;$('m
 document.addEventListener('visibilitychange',()=>ac&&(document.hidden?ac.suspend():ac.resume()));
 const H=[
  'Κοίτα γύρω σου αργά. Γράψε ένα ένα όσα βλέπεις, π.χ. ένα χρώμα, μια λάμπα.',
- 'Άγγιξε κάτι κοντά σου: τα ρούχα σου, την καρέκλα, το πάτωμα. Πώς το νιώθεις;',
- 'Μείνε για λίγο σιωπηλά. Τι ακούς κοντά σου και τι πιο μακριά;',
+ 'Άγγιξε κάτι κοντά σου: τα ρούχα σου, την καρέκλα, το πάτωμα. ',
+ 'Ακου, μείνε για λίγο σιωπηλά. Τι ακούς κοντά σου και τι πιο μακριά;',
  'Μύρισε το μανίκι σου ή τον αέρα. Αν δεν μυρίζεις κάτι, γράψε μια μυρωδιά που αγαπάς.',
  'Τι γεύση έχεις στο στόμα σου; Ή πιες μια γουλιά νερό.'];
 const O=['Το πρώτο','Το δεύτερο','Το τρίτο','Το τέταρτο','Το πέμπτο'];
@@ -147,12 +147,12 @@ function page(title){
   $('t').textContent=title;$('hint').textContent='';$('story').textContent='';$('story').hidden=false;
 }
 function intro(){
-  s=0;all=[];scene('#5a6fc0','#141a3c',0);page('Πάμε να φτιάξουμε τη δική μας ιστορία.');
+  s=0;all=[];scene('#5a6fc0','#141a3c',0);page('Πάμε να φτιάξουμε τη δική σου ιστορία.');
   const g=el('button','✦',$('story'),'gate');g.setAttribute('aria-label','Άνοιξε την πόρτα');
   g.onclick=()=>{door();$('skip').onclick=advance;show()};
 }
 function shadow(){
-  page('Τι μορφή έχει η σκιά σου;');
+  page('Τι μορφή έχει ο φόβος σου;');
   const sh=el('div','');sh.id='shade';
   const q=el('input','');q.maxLength=30;q.placeholder='π.χ. ένα βουνό';q.style.flex='none';
   const row=el('div','',$('story'),'row');
@@ -169,7 +169,7 @@ function shadow(){
 }
 function tale(fear){
   if(!$('shade'))return;
-  const met=fear===undefined?'':'Μετά η σκιά'+(fear?' («'+fear+'»)':'')+' φόρεσε πατίνια και ένα τεράστιο καπέλο, τσίριξε με ψιλή φωνούλα και έγινε καπνός.';
+  const met=fear===undefined?'':'Μετά ο φόβος σου'+(fear?' («'+fear+'»)':'')+' φόρεσε πατίνια και ένα τεράστιο καπέλο, τσίριξε με ψιλή φωνούλα και έγινε καπνός.';
   page('Η ιστορία σου');
   el('p',all.length?'Πέρασα τις πόρτες και μάζεψα: '+all.join(', ')+'.':'Πέρασα τις πόρτες, μία μία.');
   if(met)el('p',met);
