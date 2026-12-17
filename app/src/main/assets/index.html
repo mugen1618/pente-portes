@@ -22,13 +22,28 @@ input{flex:1;min-width:0;background:var(--ink);color:var(--night)}
 button{background:var(--glow);color:var(--night)}
 #skip{background:#1d245099;color:var(--ink);padding:8px 18px;font-size:16px}
 #breath{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-shadow:0 2px 12px #000c}
-#orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff6e8,#ffd98a88 55%,#ffd98a00 72%);animation:br 10s ease-in-out infinite}
+#orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff6e8,#ffd98a88 55%,#ffd98a00 72%);}
 @keyframes br{0%,100%{transform:scale(.55)}40%,50%{transform:scale(1.25)}}
+.b{touch-action:none;user-select:none;position:relative}
+#hint{font-size:16px;opacity:.85;text-shadow:0 1px 8px #000}
+#bubbles{touch-action:none}
+.smoke{animation:sm 4s ease-out forwards}
+@keyframes sm{to{transform:translateY(-160px) scale(1.5);filter:blur(10px);opacity:0}}
+.r,.p{position:fixed;pointer-events:none;border-radius:50%}
+.r{width:40px;height:40px;margin:-20px;border:2px solid var(--glow);animation:rp 1.8s ease-out forwards}
+@keyframes rp{to{transform:scale(6);opacity:0}}
+.p{color:var(--glow);font-size:22px;transition:transform 1s ease-out,opacity 1s}
+#mute{position:absolute;top:10px;right:10px;background:#1d245099;color:var(--ink);padding:8px 14px}
+#breath{touch-action:none;user-select:none;width:100%}
+#orb{transform:scale(.55);transition:transform 5s ease-in-out}
+#breath.in #orb{transform:scale(1.25);transition-duration:4s}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="bg"></div>
 <main>
+<button id="mute" aria-label="Ήχος">♪</button>
 <h2 id="t"></h2>
+<p id="hint"></p>
 <div id="bubbles" aria-live="polite"></div>
 <div id="breath" hidden><div id="orb"></div><p id="cue" aria-live="polite"></p></div>
 <form id="f"><input id="i" maxlength="30" autocomplete="off" aria-label="Γράψε εδώ" placeholder="γράψε εδώ"><button>✦</button></form>
@@ -37,31 +52,70 @@ button{background:var(--glow);color:var(--night)}
 </main>
 <script>
 const S=[[5,"βλέπεις","#4b5fa8","#1d2450"],[4,"αγγίζεις","#3f8a7e","#17323f"],[3,"ακούς","#8a6bb5","#2a1f4a"],[2,"μυρίζεις","#c0718a","#3a2147"],[1,"γεύεσαι","#c98d56","#3d2438"]];
-let s=0,c=0,all=[],timers=[];
+let s=0,c=0,all=[];
 const $=id=>document.getElementById(id);
-function bubble(w){const d=document.createElement('span');d.className='b';d.textContent=w;d.style.animationDelay=-Math.random()*5+'s';$('bubbles').append(d)}
+let ac,out,quiet=false;
+function tone(freq,len,vol,delay=0){
+  const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+delay;
+  o.frequency.value=freq;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(vol,n+.05);
+  g.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(g).connect(out);o.start(n);o.stop(n+len);
+}
+function sound(){
+  if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  ac=new A();out=ac.createGain();out.gain.value=quiet?0:1;out.connect(ac.destination);
+  [174,261].forEach(q=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=q;g.gain.value=.025;o.connect(g).connect(out);o.start()});
+}
+const chime=i=>{sound();if(ac){const q=[523,587,659,784,880][i%5];tone(q,1.8,.15);tone(q*2,1.2,.04,.08)}};
+const buzz=ms=>navigator.vibrate&&navigator.vibrate(ms);
+function ripple(x,y){const d=document.createElement('i');d.className='r';d.style.left=x+'px';d.style.top=y+'px';document.body.append(d);setTimeout(()=>d.remove(),1800)}
+function burst(x,y){
+  for(let i=0;i<12;i++){const d=document.createElement('i');d.className='p';d.textContent='✦';d.style.left=x+'px';d.style.top=y+'px';document.body.append(d);
+    setTimeout(()=>{d.style.transform=`translate(${Math.cos(i/12*6.28)*130}px,${Math.sin(i/12*6.28)*130}px)`;d.style.opacity=0},30);setTimeout(()=>d.remove(),1100)}
+}
+function bubble(w,kind){const d=document.createElement('span');d.className='b';d.textContent=w;d.style.animationDelay=-Math.random()*5+'s';$('bubbles').append(d);
+  let p,dx=0,dy=0;
+  d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);p=[e.clientX-dx,e.clientY-dy];
+    if(kind===4){burst(e.clientX,e.clientY);chime(4);buzz(60);d.style.visibility='hidden'}};
+  d.onpointermove=e=>{if(p){dx=e.clientX-p[0];dy=e.clientY-p[1];d.style.translate=dx+'px '+dy+'px'}};
+  d.onpointerup=d.onpointercancel=()=>p=null;
+  const r=d.getBoundingClientRect();
+  if(kind===2){for(let i=0;i<3;i++)setTimeout(()=>ripple(r.x+r.width/2,r.y+r.height/2),i*350)}
+  if(kind===3)d.classList.add('smoke');
+}
+let hold;
+const stop=()=>clearInterval(hold);
+$('bubbles').onpointerdown=e=>{
+  if(s!==1||$('bubbles').hidden)return;stop();
+  const go=()=>{ripple(e.clientX,e.clientY);buzz(30)};go();hold=setInterval(go,450);
+};
+addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
+$('mute').onclick=()=>{quiet=!quiet;sound();if(out)out.gain.value=quiet?0:1;$('mute').textContent=quiet?'♪ ✕':'♪'};
+document.addEventListener('visibilitychange',()=>ac&&(document.hidden?ac.suspend():ac.resume()));
+const H=['σύρε τις πυγολαμπίδες','κράτα το δάχτυλο στην οθόνη','άκου κάθε σταγόνα','άσε το να ανέβει','πάτα τη φυσαλίδα'];
 function scene(a,b,img){
   $('bg').style.opacity=0;
   setTimeout(()=>{$('bg').style.backgroundImage=`linear-gradient(#0003,#0006),url("${img}.jpg"),radial-gradient(circle at 50% 25%,${a},${b})`;$('bg').style.opacity=1},300);
 }
 function show(){
-  const[n,v,a,b]=S[s];c=0;scene(a,b,s+1);
+  const[n,v,a,b]=S[s];c=0;stop();$('hint').textContent=H[s];scene(a,b,s+1);
   $('t').textContent=['Ένα πράγμα','Δύο πράγματα','Τρία πράγματα','Τέσσερα πράγματα','Πέντε πράγματα'][n-1]+' που '+v;
   $('bubbles').textContent='';$('bubbles').hidden=false;$('breath').hidden=true;$('skip').hidden=false;$('f').hidden=false;$('next').hidden=true;$('i').value='';
 }
 $('f').onsubmit=e=>{
   e.preventDefault();const w=$('i').value.trim();if(!w||c>=S[s][0])return;
-  bubble(w);all.push(w);$('i').value='';
+  chime(c);buzz(20);bubble(w,s);all.push(w);$('i').value='';
   if(++c==S[s][0]){$('f').hidden=true;$('skip').hidden=true;$('i').blur();$('next').textContent=s<4?'συνέχισε':'ανάσα';$('next').hidden=false}
   else $('i').focus();
 };
 function breathe(){
-  const say=()=>{$('cue').textContent='εισπνοή';timers=[setTimeout(()=>$('cue').textContent='κράτα',4000),setTimeout(()=>$('cue').textContent='εκπνοή',5000),setTimeout(say,10000)]};
-  $('orb').style.animation='none';$('orb').offsetWidth;$('orb').style.animation='';say();
+  const b=$('breath'),cue=x=>$('cue').textContent=x;
+  b.classList.remove('in');cue('κράτα πατημένο για εισπνοή');
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('in');cue('εισπνοή');sound();if(ac){tone(330,4,.08)}};
+  b.onpointerup=b.onpointercancel=()=>{b.classList.remove('in');cue('εκπνοή');if(ac)tone(220,5,.08)};
 }
 function advance(){
   if(++s<5){show();return}
-  scene('#5a6fc0','#141a3c',5);
+  stop();$('hint').textContent='';scene('#5a6fc0','#141a3c',5);
   $('t').textContent='Ανάσα. Είσαι εδώ.';
   $('f').hidden=true;$('skip').hidden=true;$('i').blur();
   $('bubbles').hidden=true;$('breath').hidden=false;breathe();
@@ -70,8 +124,7 @@ function advance(){
 $('skip').onclick=advance;
 $('next').onclick=()=>{
   if(s<5){advance();return}
-  timers.forEach(clearTimeout);
-  if(!$('breath').hidden&&all.length){$('breath').hidden=true;$('bubbles').hidden=false;$('bubbles').textContent='';all.forEach(bubble);$('next').textContent='από την αρχή';return}
+  if(!$('breath').hidden&&all.length){$('breath').hidden=true;$('bubbles').hidden=false;$('bubbles').textContent='';all.forEach(w=>bubble(w));$('next').textContent='από την αρχή';return}
   s=0;all=[];show();
 };
 show();
