@@ -102,21 +102,28 @@ $('bubbles').onpointerdown=e=>{
 addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
 $('mute').onclick=()=>{quiet=!quiet;sound();if(out)out.gain.value=quiet?0:1;$('mute').textContent=quiet?'♪ ✕':'♪'};
 document.addEventListener('visibilitychange',()=>ac&&(document.hidden?ac.suspend():ac.resume()));
-const H=['σύρε τις πυγολαμπίδες','κράτα το δάχτυλο στην οθόνη','άκου κάθε σταγόνα','άσε το να ανέβει','πάτα τη φυσαλίδα'];
+const H=[
+ 'Κοίτα γύρω σου αργά. Γράψε ένα ένα όσα βλέπεις, π.χ. ένα χρώμα, μια λάμπα.',
+ 'Άγγιξε κάτι κοντά σου: τα ρούχα σου, την καρέκλα, το πάτωμα. Πώς το νιώθεις;',
+ 'Μείνε για λίγο σιωπηλά. Τι ακούς κοντά σου και τι πιο μακριά;',
+ 'Μύρισε το μανίκι σου ή τον αέρα. Αν δεν μυρίζεις κάτι, γράψε μια μυρωδιά που αγαπάς.',
+ 'Τι γεύση έχεις στο στόμα σου; Ή πιες μια γουλιά νερό.'];
+const O=['Το πρώτο','Το δεύτερο','Το τρίτο','Το τέταρτο','Το πέμπτο'];
+const ask=()=>$('i').placeholder=S[s][0]>1?O[c]+'…':'γράψε εδώ';
 function scene(a,b,img){
   $('bg').style.opacity=0;
   setTimeout(()=>{$('bg').style.backgroundImage=`linear-gradient(#0003,#0006),url("${img}.jpg"),radial-gradient(circle at 50% 25%,${a},${b})`;$('bg').style.opacity=1},300);
 }
 function show(){
-  const[n,v,a,b]=S[s];c=0;stop();$('hint').textContent=H[s];scene(a,b,s+1);
-  $('t').textContent=['Ένα πράγμα','Δύο πράγματα','Τρία πράγματα','Τέσσερα πράγματα','Πέντε πράγματα'][n-1]+' που '+v;
+  const[n,v,a,b]=S[s];c=0;stop();$('hint').textContent=H[s];ask();scene(a,b,s+1);
+  $('t').textContent=['Ένα πράγμα','Δύο πράγματα','Τρία πράγματα','Τέσσερα πράγματα','Πέντε πράγματα'][n-1]+' που '+v+['',' γύρω σου','','',''][s];
   $('story').hidden=true;$('skip').textContent='πάμε παρακάτω';$('bubbles').textContent='';$('bubbles').hidden=false;$('breath').hidden=true;$('skip').hidden=false;$('f').hidden=false;$('next').hidden=true;$('i').value='';
 }
 $('f').onsubmit=e=>{
   e.preventDefault();const w=$('i').value.trim();if(!w||c>=S[s][0])return;
   chime(c);buzz(20);bubble(w,s);all.push(w);$('i').value='';
   if(++c==S[s][0]){$('f').hidden=true;$('skip').hidden=true;$('i').blur();$('next').textContent=s<4?'συνέχισε':'ανάσα';$('next').hidden=false}
-  else $('i').focus();
+  else{ask();$('i').focus()}
 };
 function breathe(){
   const b=$('breath'),cue=x=>$('cue').textContent=x;
