@@ -11,7 +11,7 @@ body{background:var(--night);color:var(--ink);font:18px/1.4 Georgia,serif;text-a
 #bg{position:fixed;inset:0;background:center/cover;transition:opacity 1.2s}
 main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 18px}
 h1{font-size:88px;font-weight:400;line-height:1;text-shadow:0 2px 20px #000a}
-h2{font-size:24px;font-weight:400;text-shadow:0 2px 12px #000c}
+h2{margin-top:24px;font-size:28px;font-weight:400;text-shadow:0 2px 12px #000c}
 #bubbles{flex:1;min-height:0;overflow:auto;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;width:100%}
 .b{padding:14px 22px;border-radius:50px;background:#1d2450bb;border:1px solid var(--glow);box-shadow:0 0 18px #ffd98a77;animation:f 5s ease-in-out infinite;overflow-wrap:anywhere;max-width:100%}
 @keyframes f{50%{transform:translateY(-7px)}}
@@ -28,7 +28,7 @@ button{background:var(--glow);color:var(--night)}
 </style></head><body>
 <div id="bg"></div>
 <main>
-<h1 id="n"></h1><h2 id="t"></h2>
+<h2 id="t"></h2>
 <div id="bubbles" aria-live="polite"></div>
 <div id="breath" hidden><div id="orb"></div><p id="cue" aria-live="polite"></p></div>
 <form id="f"><input id="i" maxlength="30" autocomplete="off" aria-label="Γράψε εδώ" placeholder="γράψε εδώ"><button>✦</button></form>
@@ -46,7 +46,7 @@ function scene(a,b,img){
 }
 function show(){
   const[n,v,a,b]=S[s];c=0;scene(a,b,s+1);
-  $('n').textContent=n;$('t').textContent=(n>1?'πράγματα που ':'πράγμα που ')+v;
+  $('t').textContent=['Ένα πράγμα','Δύο πράγματα','Τρία πράγματα','Τέσσερα πράγματα','Πέντε πράγματα'][n-1]+' που '+v;
   $('bubbles').textContent='';$('bubbles').hidden=false;$('breath').hidden=true;$('skip').hidden=false;$('f').hidden=false;$('next').hidden=true;$('i').value='';
 }
 $('f').onsubmit=e=>{
@@ -62,7 +62,7 @@ function breathe(){
 function advance(){
   if(++s<5){show();return}
   scene('#5a6fc0','#141a3c',5);
-  $('n').textContent='✦';$('t').textContent='Ανάσα. Είσαι εδώ.';
+  $('t').textContent='Ανάσα. Είσαι εδώ.';
   $('f').hidden=true;$('skip').hidden=true;$('i').blur();
   $('bubbles').hidden=true;$('breath').hidden=false;breathe();
   $('next').textContent=all.length?'οι λέξεις μου':'από την αρχή';$('next').hidden=false;
