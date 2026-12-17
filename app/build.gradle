@@ -2,5 +2,9 @@ plugins { id 'com.android.application' version '8.5.2' }
 android {
   namespace 'com.grounding.app'
   compileSdk 34
-  defaultConfig { applicationId 'com.grounding.app'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+  defaultConfig { applicationId 'com.grounding.app'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.1'
+    def pic = file('src/main/assets/1.jpg')
+    if (pic.exists()) { copy { from pic; into 'src/main/res/drawable-nodpi'; rename { 'icon.jpg' } } }
+    manifestPlaceholders = [appIcon: pic.exists() ? '@drawable/icon' : '@android:drawable/star_big_on']
+  }
 }
