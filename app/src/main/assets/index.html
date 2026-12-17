@@ -115,7 +115,7 @@ function scene(a,b,img){
   setTimeout(()=>{$('bg').style.backgroundImage=`linear-gradient(#0003,#0006),url("${img}.jpg"),radial-gradient(circle at 50% 25%,${a},${b})`;$('bg').style.opacity=1},300);
 }
 function show(){
-  const[n,v,a,b]=S[s];c=0;stop();$('hint').textContent=H[s];ask();scene(a,b,s+1);
+  const[n,v,a,b]=S[s];c=0;stop();$('hint').textContent=H[s]+' Γράψε μία λέξη τη φορά και πάτα ✦.';ask();scene(a,b,s+1);
   $('t').textContent=['Ένα πράγμα','Δύο πράγματα','Τρία πράγματα','Τέσσερα πράγματα','Πέντε πράγματα'][n-1]+' που '+v+['',' γύρω σου','','',''][s];
   $('story').hidden=true;$('skip').textContent='πάμε παρακάτω';$('bubbles').textContent='';$('bubbles').hidden=false;$('breath').hidden=true;$('skip').hidden=false;$('f').hidden=false;$('next').hidden=true;$('i').value='';
 }
@@ -171,8 +171,8 @@ function shadow(){
 function tale(fear){
   if(!$('shade'))return;
   page('Η ιστορία σου');
-  el('p','Μια φορά, πίσω από πέντε πόρτες…');
-  ['Άνοιξα τα μάτια και βρήκα','Άπλωσα το χέρι και άγγιξα','Στάθηκα και άκουσα','Ο αέρας μου έφερε','Στα χείλη μου έμεινε'].forEach((start,i)=>{
+  el('p','Μια φορά και έναν καιρό, πίσω από πέντε πόρτες…');
+  ['Άνοιξα τα μάτια μου και βρήκα να χορεύουνμε ρυθμό','Άπλωσα το χέρι μου και άγγιξα απαλά','Στάθηκα και αφουγκράστηκα','Ο αέρας μου έφερε','Στα χείλη μου γεύτηκα'].forEach((start,i)=>{
     if(all['k'+i])el('p',start+': '+all['k'+i].join(', ')+'.');
   });
   if(fear!==undefined)el('p','Τότε εμφανίστηκε ο φόβος μου'+(fear?' («'+fear+'»)':'')+'. Του φόρεσα πατίνια και καπέλο, τσίριξε και έγινε καπνός.');
