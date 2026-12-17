@@ -163,7 +163,8 @@ function page(title){
 function intro(){
   s=0;all=[];scene('#5a6fc0','#141a3c',0);page('Πάμε να φτιάξουμε τη δική σου ιστορία.');
   const g=el('button','✦',$('story'),'gate');g.setAttribute('aria-label','Άνοιξε την πόρτα');
-  g.onclick=()=>{door();$('skip').onclick=advance;show()  const h=el('button','Βοήθεια τώρα');
+  g.onclick=()=>{door();$('skip').onclick=advance;show()  
+  const h=el('button','Βοήθεια τώρα');
   h.onclick=()=>{
     s=4;advance();
     $('story').hidden=true;
