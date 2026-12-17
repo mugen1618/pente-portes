@@ -121,7 +121,7 @@ function show(){
 }
 $('f').onsubmit=e=>{
   e.preventDefault();const w=$('i').value.trim();if(!w||c>=S[s][0])return;
-  chime(c);buzz(20);bubble(w,s);all.push(w);$('i').value='';
+  chime(c);buzz(20);bubble(w,s);all.push(w);(all['k'+s]||=[]).push(w);$('i').value='';
   if(++c==S[s][0]){$('f').hidden=true;$('skip').hidden=true;$('i').blur();$('next').textContent=s<4?'συνέχισε':'ανάσα';$('next').hidden=false}
   else{ask();$('i').focus()}
 };
@@ -153,6 +153,7 @@ function intro(){
 }
 function shadow(){
   page('Τι μορφή έχει ο φόβος σου;');
+    $('hint').textContent='Πάτα ένα ένα τα αντικείμενα, ντύσε τον φόβο σου και δες τον να μικραίνει.';
   const sh=el('div','');sh.id='shade';
   const q=el('input','');q.maxLength=30;q.placeholder='π.χ. ένα βουνό';q.style.flex='none';
   const row=el('div','',$('story'),'row');
@@ -169,11 +170,13 @@ function shadow(){
 }
 function tale(fear){
   if(!$('shade'))return;
-  const met=fear===undefined?'':'Μετά ο φόβος σου'+(fear?' («'+fear+'»)':'')+' φόρεσε πατίνια και ένα τεράστιο καπέλο, τσίριξε με ψιλή φωνούλα και έγινε καπνός.';
   page('Η ιστορία σου');
-  el('p',all.length?'Πέρασα τις πόρτες και μάζεψα: '+all.join(', ')+'.':'Πέρασα τις πόρτες, μία μία.');
-  if(met)el('p',met);
-  el('p','Και τώρα είμαι εδώ.');
+  el('p','Μια φορά, πίσω από πέντε πόρτες…');
+  ['Άνοιξα τα μάτια και βρήκα','Άπλωσα το χέρι και άγγιξα','Στάθηκα και άκουσα','Ο αέρας μου έφερε','Στα χείλη μου έμεινε'].forEach((start,i)=>{
+    if(all['k'+i])el('p',start+': '+all['k'+i].join(', ')+'.');
+  });
+  if(fear!==undefined)el('p','Τότε εμφανίστηκε ο φόβος μου'+(fear?' («'+fear+'»)':'')+'. Του φόρεσα πατίνια και καπέλο, τσίριξε και έγινε καπνός.');
+  el('p','Κι εγώ έμεινα εδώ, με όλα τα μαγικά μου.');
   $('next').textContent='από την αρχή';$('next').hidden=false;
 }
 $('next').onclick=()=>{
