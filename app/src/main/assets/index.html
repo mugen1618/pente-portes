@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--night);color:var(--ink);font:18px/1.4 Georgia,serif;text-align:center}
-#bg{position:fixed;inset:0;background:center/cover;transition:opacity 1.2s}
+#bg{position:fixed;inset:0;background:center/contain no-repeat;transition:opacity 1.2s}
 main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 18px}
 h1{font-size:88px;font-weight:400;line-height:1;text-shadow:0 2px 20px #000a}
 h2{margin-top:24px;font-size:28px;font-weight:400;text-shadow:0 2px 12px #000c}
@@ -128,7 +128,7 @@ $('f').onsubmit=e=>{
 function breathe(){
   const b=$('breath'),cue=x=>$('cue').textContent=x;
   b.classList.remove('in');cue('κράτα πατημένο για εισπνοή');
-  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('in');cue('εισπνοή');sound();if(ac){tone(330,4,.08)}};
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.classList.add('in');cue('εισπνοή...άφησε για εκπνοή');sound();if(ac){tone(330,4,.08)}};
   b.onpointerup=b.onpointercancel=()=>{b.classList.remove('in');cue('εκπνοή');if(ac)tone(220,5,.08)};
 }
 function advance(){
@@ -171,8 +171,8 @@ function shadow(){
 function tale(fear){
   if(!$('shade'))return;
   page('Η ιστορία σου');
-  el('p','Μια φορά και έναν καιρό, πίσω από πέντε πόρτες…');
-  ['Άνοιξα τα μάτια μου και βρήκα να χορεύουνμε ρυθμό','Άπλωσα το χέρι μου και άγγιξα απαλά','Στάθηκα και αφουγκράστηκα','Ο αέρας μου έφερε','Στα χείλη μου γεύτηκα'].forEach((start,i)=>{
+  el('p','Μια φορά και έναν καιρό…');
+  ['Άνοιξα τα μάτια μου και βρήκα να χορεύουν με ρυθμό','Άπλωσα το χέρι μου και άγγιξα απαλά','Στάθηκα και αφουγκράστηκα','Ο αέρας μου έφερε','Στα χείλη μου γεύτηκα'].forEach((start,i)=>{
     if(all['k'+i])el('p',start+': '+all['k'+i].join(', ')+'.');
   });
   if(fear!==undefined)el('p','Τότε εμφανίστηκε ο φόβος μου'+(fear?' («'+fear+'»)':'')+'. Του φόρεσα πατίνια και καπέλο, τσίριξε και έγινε καπνός.');
