@@ -115,7 +115,7 @@ function scene(a,b,img){
   setTimeout(()=>{$('bg').style.backgroundImage=`linear-gradient(#0003,#0006),url("${img}.jpg"),radial-gradient(circle at 50% 25%,${a},${b})`;$('bg').style.opacity=1},300);
 }
 function show(){
-  const[n,v,a,b]=S[s];c=0;stop();$('hint').textContent=H[s]+' Γράψε μία λέξη τη φορά και πάτα ✦.';ask();scene(a,b,s+1);
+  const[n,v,a,b]=S[s];c=0;stop();$('hint').innerHTML=H[s]+'<small style="display:block;margin-top:18px;font-size:11px">Γράψε μία λέξη τη φορά και πάτα ✦.</small>';ask();scene(a,b,s+1);
   $('t').textContent=['Ένα πράγμα','Δύο πράγματα','Τρία πράγματα','Τέσσερα πράγματα','Πέντε πράγματα'][n-1]+' που '+v+['',' γύρω σου','','',''][s];
   $('story').hidden=true;$('skip').textContent='πάμε παρακάτω';$('bubbles').textContent='';$('bubbles').hidden=false;$('breath').hidden=true;$('skip').hidden=false;$('f').hidden=false;$('next').hidden=true;$('i').value='';
 }
