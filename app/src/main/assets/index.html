@@ -180,7 +180,7 @@ function shadow(){
   const q=el('input','');q.maxLength=30;q.placeholder='π.χ. ένα βουνό';q.style.flex='none';
   const row=el('div','',$('story'),'row');
   let n=0;
-  [['🛼','πατίνια','bottom:-30px;left:55px'],['🎩','τεράστιο καπέλο','top:-35px;left:55px'],['🐭','ψιλή φωνούλα','bottom:25px;left:58px']].forEach(([icon,name,pos])=>{
+  [['🛼','πατίνια','bottom:-30px;left:55px'],['🎩','τεράστιο καπέλο','top:-35px;left:55px']].forEach(([icon,name,pos])=>{
     const b=el('button',icon+' '+name,row);
     b.onclick=()=>{
       b.disabled=true;b.style.opacity=.4;q.blur();el('span',icon,sh).style.cssText=pos;
