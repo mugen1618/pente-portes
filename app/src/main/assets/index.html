@@ -49,6 +49,19 @@ button{background:var(--glow);color:var(--night)}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 [hidden]{display:none!important}
  #shade{background:url("shadow.png") center/contain no-repeat;border-radius:0;box-shadow:none}
+ main{gap:10px;padding:56px 20px 20px;max-width:480px;margin:0 auto}
+h2{margin-top:0;font-size:23px;line-height:1.3}
+#hint{font-size:15px;max-width:320px}
+input,button{font-size:16px;padding:11px 18px}
+input{background:#fff6e8ee}
+#next{min-width:180px}
+#skip,#mute,#story button:not(.gate){background:#1d2450aa;color:var(--ink);border:1px solid #ffd98a88}
+#skip{font-size:14px}
+#mute{padding:6px 12px}
+.b{padding:9px 16px;font-size:16px}
+#story{gap:10px}
+#story p{max-width:340px;background:#1d245099;padding:10px 14px;border-radius:16px;font-size:16px}
+.row button{font-size:14px;padding:9px 13px}
 </style></head><body>
 <div id="bg"></div>
 <main>
@@ -154,7 +167,7 @@ function intro(){
 }
 function shadow(){
   page('Τι μορφή έχει ο φόβος σου;');
-    $('hint').textContent='Πάτα ένα ένα τα αντικείμενα, ντύσε τον φόβο σου και δες τον να μικραίνει.';
+    $('hint').textContent='Πάτα ένα ένα τα αντικείμενα, ντύσε τον φόβο σου. Δεν διάλεξες να έρθει, διαλέγεις όμως πώς θα τον δεις';
   const sh=el('div','');sh.id='shade';
   const q=el('input','');q.maxLength=30;q.placeholder='π.χ. ένα βουνό';q.style.flex='none';
   const row=el('div','',$('story'),'row');
