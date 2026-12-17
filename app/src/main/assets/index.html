@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--night);color:var(--ink);font:18px/1.4 Georgia,serif;text-align:center}
-#bg{position:fixed;inset:0;background:center/contain no-repeat;transition:opacity 1.2s}
+#bg{position:fixed;inset:0;background:center/cover;transition:opacity 1.2s}
 main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 18px}
 h1{font-size:88px;font-weight:400;line-height:1;text-shadow:0 2px 20px #000a}
 h2{margin-top:24px;font-size:28px;font-weight:400;text-shadow:0 2px 12px #000c}
@@ -184,5 +184,6 @@ $('next').onclick=()=>{
   if(!$('breath').hidden){shadow();return}
   intro();
 };
+$('bg').style.bottom='auto';$('bg').style.height=innerHeight+'px';
 intro();
 </script></body></html>
